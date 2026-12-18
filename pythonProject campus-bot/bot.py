@@ -48,7 +48,7 @@ def my_id(m):
 
 @bot.message_handler(content_types=["text"])
 def on_text(m):
-    result = agent.handle(m.text)
+    result = agent.handle(m.text, session=str(m.chat.id))
     bot.reply_to(m, result.reply)
     if result.forward and not forward_to_human(result, m.text):
         bot.send_message(m.chat.id, "Не удалось передать обращение человеку, попробуйте позже.")

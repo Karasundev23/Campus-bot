@@ -15,7 +15,7 @@ def main():
         if text.strip() == "/report":
             print(report.summarize())
             continue
-        r = agent.handle(text)
+        r = agent.handle(text, session="console")
         print("Бот:", r.reply)
         print(f"  [категория: {r.category}; действие: {r.action}; {r.elapsed:.2f} с]")
         if r.forward:

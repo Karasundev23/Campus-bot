@@ -5,7 +5,7 @@ from collections import Counter
 
 import config
 
-FINAL = {"answered", "escalated", "refused"}
+FINAL = {"answered", "escalated", "refused", "clarified"}
 
 
 def summarize(path=None):
@@ -31,6 +31,7 @@ def summarize(path=None):
     lines.append("По действиям:")
     lines += [f"  {a}: {n}" for a, n in by_action.most_common()]
     lines.append(f"Передано человеку: {by_action.get('передал человеку', 0)}")
+    lines.append(f"Уточняющих вопросов: {by_action.get('уточнил', 0)}")
     lines.append(f"Сбоев нейросети: {llm_failed}")
     return "\n".join(lines)
 
